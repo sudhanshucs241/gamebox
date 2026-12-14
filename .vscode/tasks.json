@@ -34,8 +34,10 @@
       "label": "Launch Extension Host",
       "type": "shell",
       "command": "code",
+      // --disable-extensions: only GameBox loads; other installed extensions can stall the debugged extension host.
       "args": [
         "--new-window",
+        "--disable-extensions",
         "--extensionDevelopmentPath=${workspaceFolder}",
         "--inspect-brk-extensions=9333"
       ],

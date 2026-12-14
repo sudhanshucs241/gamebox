@@ -79,6 +79,20 @@ describe('ScoreStore', () => {
     expect(third).not.toHaveProperty('detail');
   });
 
+  it('keeps Pong scores and their mode separate from other games', async () => {
+    const store = new ScoreStore(new FakeMemento());
+    await store.add('pong', 'Ada', 650, day(1), 'Hard to 11');
+    await store.add('pong', 'Bob', 300, day(2), 'Easy to 5');
+    await store.add('runner', 'Cy', 90, day(3));
+    expect(store.get('pong').map((s) => [s.name, s.score, s.detail])).toEqual([
+      ['Ada', 650, 'Hard to 11'],
+      ['Bob', 300, 'Easy to 5'],
+    ]);
+    expect(store.get('runner')).toHaveLength(1);
+    expect(store.qualifies('pong', 0)).toBe(false);
+    expect(store.qualifies('pong', 1)).toBe(true);
+  });
+
   it('remembers the last initials', async () => {
     const store = new ScoreStore(new FakeMemento());
     expect(store.lastInitials()).toBe('');
