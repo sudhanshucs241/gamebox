@@ -70,6 +70,15 @@
             <figure><img src="assets/img/screenshots/snake-high-contrast.png" alt="Snake in the Apartment maze in a high-contrast theme" width="1008" height="576"><figcaption>High contrast</figcaption></figure>
           </div>
         </article>
+        <article class="game-card" aria-labelledby="game-pong">
+          <h3 id="game-pong">Pong</h3>
+          <p>The classic paddle duel against the CPU. Return the ball, aim with the edge of your paddle, and be first to the winning score.</p>
+          <ul class="features">
+            <li><strong>Three difficulties:</strong> Easy, Normal and Hard, picked from the game menu. The CPU is always beatable.</li>
+            <li><strong>First to 5, 7 or 11</strong> points wins the match.</li>
+            <li><strong>Angled returns:</strong> hit the ball near the edge of your paddle for a steeper shot; it speeds up with every hit.</li>
+          </ul>
+        </article>
       </div>
       <p class="muted">Every game keeps a top 10 high-score table with your name, synced across machines with Settings Sync. More games are on the way.</p>
     </section>
@@ -93,6 +102,14 @@
           <tr><td>Pause / resume</td><td><kbd>Esc</kbd> <kbd>P</kbd></td></tr>
         </tbody>
       </table>
+      <h3>Pong</h3>
+      <table>
+        <thead><tr><th scope="col">Action</th><th scope="col">Default keys</th></tr></thead>
+        <tbody>
+          <tr><td>Paddle up / down</td><td><kbd>↑</kbd> <kbd>↓</kbd>, <kbd>W</kbd> <kbd>S</kbd></td></tr>
+          <tr><td>Pause / resume</td><td><kbd>Esc</kbd> <kbd>P</kbd></td></tr>
+        </tbody>
+      </table>
       <p>Keys are configurable in VS Code settings (<code>gamebox.&lt;game&gt;.keys.*</code>). Games pause when you switch tabs, and every menu works with the keyboard alone.</p>
     </section>
 
@@ -100,7 +117,7 @@
       <h2>Made for VS Code</h2>
       <ul class="features">
         <li><strong>Desktop and web:</strong> Windows, macOS, Linux, vscode.dev and github.dev.</li>
-        <li><strong>Follows your theme:</strong> menus and Snake use your VS Code colours; The Runner has light, dark and high-contrast art.</li>
+        <li><strong>Follows your theme:</strong> menus, Snake and Pong use your VS Code colours; The Runner has light, dark and high-contrast art.</li>
         <li><strong>Lightweight:</strong> art drawn in code, sounds synthesized, zero CPU while paused or hidden.</li>
         <li><strong>Accessible:</strong> keyboard-only play, screen-reader labels, and reduced motion support.</li>
       </ul>

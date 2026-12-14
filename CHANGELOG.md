@@ -9,8 +9,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - Snake: the classic phone-style snake with starting levels 1–9 that speed up as you eat, six mazes (No maze, Box, Tunnel, Mill, Rails, Apartment), timed bonus critters, wrap-around edges, and colours from your VS Code theme.
-- Game options in the menu (Snake's Level and Maze), saved as settings so they also appear in the Settings editor.
-- High-score tables show the mode a score was set in (for example `L5 Box`) for games that record one.
+- Pong: a single-player paddle duel against a CPU with Easy, Normal and Hard difficulty, a winning score of 5, 7 or 11, ball angles that depend on where it meets the paddle, synthesized sound effects, and colours from your VS Code theme.
+- Game options in the menu (Snake's Level and Maze, Pong's Difficulty, winning score, and Theme), saved as settings so they also appear in the Settings editor.
+- High-score tables show the mode a score was set in (for example `L5 Box` or `Hard to 11`) for games that record one.
 
 ### Changed
 

@@ -46,7 +46,7 @@ Please run `npm run typecheck`, `npm run lint`, `npm test`, and `npm run test:we
 Everything specific to a game lives in `src/webview/games/<id>/`, where `<id>` is the folder name and the game id:
 
 1. `manifest.ts` exports `manifest` (`id`, `title`, `description`, codicon `icon`, `actions` including `pause`, `modes`, optional `options`). It is bundled into the extension host too, so it may import only from `src/shared` (enforced by ESLint).
-2. A class implementing `Game` from `src/webview/engine/Game.ts`. Keep simulation separate from drawing so it can be unit-tested without a canvas (see `games/snake/World.ts`).
+2. A class implementing `Game` from `src/webview/engine/Game.ts`. Keep simulation separate from drawing so it can be unit-tested without a canvas (see `games/snake/World.ts` and `games/pong/World.ts`).
 3. `sounds.ts` with the game's tones for `AudioSynth.play(tones)`.
 4. `index.ts` that imports `../../shell/styles.css` and calls `runGame({ title, width, height, actionLabels, options, create })`. esbuild finds it automatically and emits `dist/webview/<id>.js` and `<id>.css`.
 

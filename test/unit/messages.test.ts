@@ -13,6 +13,9 @@ describe('isWebviewMessage', () => {
     { type: 'gameOver', score: 10, detail: 'L5 Box' },
     { type: 'setOption', option: 'level', value: 5 },
     { type: 'setOption', option: 'maze', value: 'box' },
+    { type: 'gameOver', score: 650, detail: 'Hard to 11' },
+    { type: 'setOption', option: 'difficulty', value: 'hard' },
+    { type: 'setOption', option: 'winScore', value: 11 },
   ])('accepts %j', (message) => {
     expect(isWebviewMessage(message)).toBe(true);
   });
