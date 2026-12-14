@@ -4,14 +4,22 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Pong: a single-player paddle duel against a CPU with Easy, Normal and Hard difficulty, a winning score of 5, 7 or 11, ball angles that depend on where it meets the paddle, a round ball with a fading trail, synthesized sound effects, and colours from your VS Code theme.
+- Pong options in the menu (Difficulty, winning score, and Theme), saved as settings so they also appear in the Settings editor.
+- Pong theme setting (`gamebox.pong.theme`): `auto` follows your VS Code theme; `dark` uses a high-clarity dark court. High-contrast themes always keep their own colours.
+- High-score tables show the Pong mode a score was set in (for example `Hard to 11`).
+
 ## [0.2.0] - 2026-12-14
 
 ### Added
 
 - Snake: the classic phone-style snake with starting levels 1–9 that speed up as you eat, six mazes (No maze, Box, Tunnel, Mill, Rails, Apartment), timed bonus critters, wrap-around edges, and colours from your VS Code theme.
-- Pong: a single-player paddle duel against a CPU with Easy, Normal and Hard difficulty, a winning score of 5, 7 or 11, ball angles that depend on where it meets the paddle, synthesized sound effects, and colours from your VS Code theme.
-- Game options in the menu (Snake's Level and Maze, Pong's Difficulty, winning score, and Theme), saved as settings so they also appear in the Settings editor.
-- High-score tables show the mode a score was set in (for example `L5 Box` or `Hard to 11`) for games that record one.
+- Game options in the menu (Snake's Level and Maze), saved as settings so they also appear in the Settings editor.
+- High-score tables show the mode a score was set in (for example `L5 Box`) for games that record one.
 
 ### Changed
 
