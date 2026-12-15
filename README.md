@@ -31,6 +31,17 @@ The classic phone-style snake. Eat food to grow, don't bite your own tail, and s
 | --- | --- | --- |
 | ![Snake with no maze in a dark theme](images/screenshots/snake.png) | ![Snake in the Box maze in a light theme](images/screenshots/snake-box.png) | ![Snake in the Apartment maze in a high-contrast theme](images/screenshots/snake-high-contrast.png) |
 
+### Pong
+
+The classic paddle duel against the CPU. Your paddle is on the left; return the ball and make the CPU miss.
+
+- Pick the CPU difficulty (Easy, Normal, Hard) and the winning score (5, 7 or 11 points) from the game menu or in Settings.
+- Where the ball meets your paddle sets its angle: hit it near the edge for a steeper return. Moving your paddle as you hit the ball adds spin, bending the return further in that direction (within the maximum angle). The ball speeds up with every hit, up to a limit.
+- The Easy CPU is slow and often aims off; the Hard CPU is fast and reacts early, but can still be out-angled.
+- A power-up occasionally appears in the middle of the court: grab it with the ball to grow the paddle of whoever last hit it, slow the ball down, or set it on fire for a speed boost. Effects wear off after a while, and only one power-up is in play at a time.
+- Keep a rally going (hit the ball back and forth several times) for a growing streak counter and bonus points when you win that point.
+- Your score is 100 per point you win, plus a bonus for long rallies and a bonus for each point of lead when you win the match.
+
 More games are on the way.
 
 ## Getting started
@@ -64,6 +75,14 @@ Open a game in any of these ways:
 
 Snake remembers up to two turns pressed between moves, so a quick double turn makes a tight U-turn.
 
+### Pong
+
+| Action | Default keys |
+| --- | --- |
+| Paddle up / down | `↑` `↓`, `W` `S` |
+| Pause / resume | `Esc`, `P` |
+| Restart after game over | `Space` or `Enter` on **Play again** |
+
 The game pauses automatically when you switch tabs or VS Code loses focus. Every menu works with the keyboard alone.
 
 ## Commands
@@ -91,12 +110,18 @@ The game pauses automatically when you switch tabs or VS Code loses focus. Every
 | `gamebox.snake.keys.pause` | `["Escape", "KeyP"]` | Keys that pause or resume the game. |
 | `gamebox.snake.level` | `5` | Starting level (1–9). You can also pick it from the Snake menu. |
 | `gamebox.snake.maze` | `"none"` | Maze: `none`, `box`, `tunnel`, `mill`, `rails`, or `apartment`. You can also pick it from the Snake menu. |
+| `gamebox.pong.keys.up` | `["ArrowUp", "KeyW"]` | Keys that move your paddle up. |
+| `gamebox.pong.keys.down` | `["ArrowDown", "KeyS"]` | Keys that move your paddle down. |
+| `gamebox.pong.keys.pause` | `["Escape", "KeyP"]` | Keys that pause or resume the game. |
+| `gamebox.pong.difficulty` | `"normal"` | CPU skill: `easy`, `normal`, or `hard`. You can also pick it from the Pong menu. |
+| `gamebox.pong.winScore` | `7` | Points needed to win a match: `5`, `7`, or `11`. You can also pick it from the Pong menu. |
+| `gamebox.pong.theme` | `"auto"` | Color scheme: `auto` follows your VS Code theme, `dark` is always a high-clarity dark court. |
 
-Keys use [`KeyboardEvent.code`](https://developer.mozilla.org/docs/Web/API/UI_Events/Keyboard_event_code_values) names such as `KeyW`, `Space`, or `ArrowUp`. Changes apply immediately, even mid-game. A new level or maze takes effect from the next game.
+Keys use [`KeyboardEvent.code`](https://developer.mozilla.org/docs/Web/API/UI_Events/Keyboard_event_code_values) names such as `KeyW`, `Space`, or `ArrowUp`. Changes apply immediately, even mid-game. A new level, maze, difficulty, or winning score takes effect from the next game.
 
 ## High scores
 
-Each game keeps its top 10 scores with your name and the date. Snake scores also show the starting level and maze they were set in, such as `L5 Box`.
+Each game keeps its top 10 scores with your name and the date. Snake scores also show the starting level and maze they were set in, such as `L5 Box`, and Pong scores show the difficulty and target, such as `Hard to 11`.
 
 ![High scores](images/screenshots/leaderboard.png)
 
@@ -109,8 +134,8 @@ Use **GameBox: Reset High Scores...** to clear the scores of one game or all gam
 ## Works everywhere
 
 - VS Code desktop on Windows, macOS, and Linux, and in the browser on [vscode.dev](https://vscode.dev) and [github.dev](https://github.dev).
-- Follows your theme: menus use your VS Code colours, The Runner has light, dark, and high-contrast palettes, and Snake draws in your theme's own colours.
-- Respects **reduce motion**: particles, the score blink, and Snake's crash blink are turned off.
+- Follows your theme: menus use your VS Code colours, The Runner has light, dark, and high-contrast palettes, and Snake and Pong draw in your theme's own colours.
+- Respects **reduce motion**: particles, the score blink, Snake's crash blink, and Pong's score flash, match-end blink, rally counter pop, and power-up pulse are turned off.
 - Lightweight: all art is drawn in code and all sounds are synthesized, so the extension has no images or audio files to load, and a paused or hidden game uses no CPU.
 
 ## Privacy

@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { GameSession } from '../../src/extension/panel/GameSession';
+import { getGame } from '../../src/extension/registry/GameRegistry';
 import { ScoreStore } from '../../src/extension/storage/ScoreStore';
 import type { HostMessage } from '../../src/shared/messages';
 import type { GameManifest, GameOptionValue, GameSettings } from '../../src/shared/types';
@@ -130,5 +131,70 @@ describe('GameSession', () => {
       'Dropped invalid message from runner: type "submitScore"',
       'Dropped invalid message from runner: string',
     ]);
+  });
+});
+
+describe('GameSession with the Pong manifest', () => {
+  const pong = getGame('pong') as GameManifest;
+  let scores: ScoreStore;
+  let posted: HostMessage[];
+  let warnings: string[];
+  let optionCalls: [string, GameOptionValue][];
+  let session: GameSession;
+
+  beforeEach(() => {
+    scores = new ScoreStore(new FakeMemento());
+    posted = [];
+    warnings = [];
+    optionCalls = [];
+    session = new GameSession({
+      game: pong,
+      scores,
+      readSettings: () => settings,
+      setSound: async () => {},
+      setOption: async (option, value) => {
+        optionCalls.push([option, value]);
+      },
+      post: (message) => posted.push(message),
+      warn: (message) => warnings.push(message),
+    });
+  });
+
+  it('answers ready with init for pong', async () => {
+    await session.handle({ type: 'ready' });
+    expect(posted).toEqual([{ type: 'init', gameId: 'pong', settings, scores: [], lastInitials: '' }]);
+  });
+
+  it('forwards the difficulty and win score options it allows', async () => {
+    await session.handle({ type: 'setOption', option: 'difficulty', value: 'hard' });
+    await session.handle({ type: 'setOption', option: 'winScore', value: 11 });
+    expect(optionCalls).toEqual([
+      ['difficulty', 'hard'],
+      ['winScore', 11],
+    ]);
+    expect(warnings).toEqual([]);
+  });
+
+  it.each([
+    ['unknown difficulty', { type: 'setOption', option: 'difficulty', value: 'insane' }],
+    ['unsupported win score', { type: 'setOption', option: 'winScore', value: 9 }],
+    ['win score as text', { type: 'setOption', option: 'winScore', value: '7' }],
+    ['another game’s option', { type: 'setOption', option: 'maze', value: 'box' }],
+  ])('drops %s', async (_label, message) => {
+    await session.handle(message);
+    expect(optionCalls).toEqual([]);
+    expect(warnings).toHaveLength(1);
+  });
+
+  it('persists a qualifying match score with its mode, and ignores a zero score', async () => {
+    await session.handle({ type: 'gameOver', score: 0, detail: 'Easy to 5' });
+    expect(posted.at(-1)).toMatchObject({ type: 'gameOverResult', qualifies: false });
+
+    await session.handle({ type: 'gameOver', score: 650, detail: 'Hard to 11' });
+    expect(posted.at(-1)).toMatchObject({ type: 'gameOverResult', score: 650, qualifies: true });
+    await session.handle({ type: 'submitScore', score: 650, name: 'Ada' });
+    expect(posted.at(-1)).toMatchObject({ type: 'scoresUpdated', rank: 1 });
+    expect(scores.get('pong')).toMatchObject([{ name: 'Ada', score: 650, detail: 'Hard to 11' }]);
+    expect(scores.get('runner')).toEqual([]);
   });
 });

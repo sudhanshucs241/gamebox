@@ -4,6 +4,18 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Pong: a single-player paddle duel against a CPU with Easy, Normal and Hard difficulty, a winning score of 5, 7 or 11, ball angles that depend on where it meets the paddle, a round ball with a fading trail, synthesized sound effects, and colours from your VS Code theme.
+- Pong options in the menu (Difficulty, winning score, and Theme), saved as settings so they also appear in the Settings editor.
+- Pong theme setting (`gamebox.pong.theme`): `auto` follows your VS Code theme; `dark` uses a high-clarity dark court. High-contrast themes always keep their own colours.
+- High-score tables show the Pong mode a score was set in (for example `Hard to 11`).
+- Pong rally streaks: a visible counter for long rallies and a score bonus for each hit beyond the first few, paid out when you win that point.
+- Pong paddle spin: moving your paddle as the ball arrives adds spin to the return, within the usual maximum bounce angle.
+- Pong power-ups: a grow, slow, or fireball pickup appears from time to time in the middle of the court, with its own sound, icon, and timed effect.
+
 ## [0.2.0] - 2026-12-14
 
 ### Added

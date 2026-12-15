@@ -36,6 +36,19 @@ describe('game registry', () => {
     expect(allGames().map((game) => game.id).sort()).toEqual(folders);
   });
 
+  it('registers Pong with its options and key actions', () => {
+    const pong = getGame('pong');
+    expect(pong).toMatchObject({ title: 'Pong', script: 'pong.js', style: 'pong.css', actions: ['up', 'down', 'pause'] });
+    expect(pong?.options).toEqual([
+      { id: 'difficulty', values: ['easy', 'normal', 'hard'] },
+      { id: 'winScore', values: [5, 7, 11] },
+      { id: 'theme', values: ['auto', 'dark'] },
+    ]);
+    expect(settings['gamebox.pong.difficulty'].default).toBe('normal');
+    expect(settings['gamebox.pong.winScore'].default).toBe(7);
+    expect(settings['gamebox.pong.theme'].default).toBe('auto');
+  });
+
   it.each(allGames().map((game) => [game.id, game] as const))('%s has a default key setting for every action', (_id, game) => {
     expect(game.actions).toContain('pause');
     for (const action of game.actions) {

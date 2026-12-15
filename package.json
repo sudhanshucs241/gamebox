@@ -237,6 +237,77 @@
           ],
           "default": "none",
           "description": "Maze layout in Snake."
+        },
+        "gamebox.pong.keys.up": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "ArrowUp",
+            "KeyW"
+          ],
+          "markdownDescription": "Keys that move your paddle up in Pong, as [`KeyboardEvent.code`](https://developer.mozilla.org/docs/Web/API/UI_Events/Keyboard_event_code_values) values."
+        },
+        "gamebox.pong.keys.down": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "ArrowDown",
+            "KeyS"
+          ],
+          "markdownDescription": "Keys that move your paddle down in Pong, as [`KeyboardEvent.code`](https://developer.mozilla.org/docs/Web/API/UI_Events/Keyboard_event_code_values) values."
+        },
+        "gamebox.pong.keys.pause": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "Escape",
+            "KeyP"
+          ],
+          "markdownDescription": "Keys that pause or resume Pong, as [`KeyboardEvent.code`](https://developer.mozilla.org/docs/Web/API/UI_Events/Keyboard_event_code_values) values."
+        },
+        "gamebox.pong.difficulty": {
+          "type": "string",
+          "enum": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "enumDescriptions": [
+            "A slow CPU that often aims off and misses.",
+            "A balanced CPU.",
+            "A fast, accurate CPU that reacts early."
+          ],
+          "default": "normal",
+          "description": "How well the CPU paddle tracks the ball in Pong."
+        },
+        "gamebox.pong.winScore": {
+          "type": "integer",
+          "enum": [
+            5,
+            7,
+            11
+          ],
+          "default": 7,
+          "description": "Points needed to win a Pong match."
+        },
+        "gamebox.pong.theme": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "dark"
+          ],
+          "enumDescriptions": [
+            "Match the current VS Code color theme.",
+            "A high-clarity dark court, whatever VS Code theme is active."
+          ],
+          "default": "auto",
+          "description": "Color scheme for Pong."
         }
       }
     }

@@ -53,6 +53,19 @@ describe('commands', () => {
     }
   });
 
+  it('opens Pong once through the generic command', async () => {
+    await vscode.commands.executeCommand('gamebox.open', 'pong');
+    await waitFor(() => gameTabs('Pong').length === 1, 'pong panel to open');
+
+    await vscode.commands.executeCommand('gamebox.open', { id: 'pong' });
+    await vscode.commands.executeCommand('gamebox.showHighScores', 'pong');
+
+    const tabs = gameTabs('Pong');
+    if (tabs.length !== 1) {
+      throw new Error(`Expected 1 pong tab, found ${tabs.length}`);
+    }
+  });
+
   it('ignores unknown game ids', async () => {
     await vscode.commands.executeCommand('gamebox.open', 'no-such-game');
     await vscode.commands.executeCommand('gamebox.open', { id: 42 });
